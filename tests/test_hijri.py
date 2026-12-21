@@ -22,3 +22,11 @@ def test_hijri():
 
     assert hijri_from_gregorian.format(2) == "25 Shaban 1442"
     assert hijri_from_julian.format(2) == "25 Shaban 1442"
+
+
+def test_hijri_invalid_day_raises():
+    import pytest
+
+    for bad_day in (0, -1, 31, 99):
+        with pytest.raises(ValueError):
+            HijriDate(1445, 1, bad_day)

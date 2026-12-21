@@ -23,7 +23,7 @@ class HijriDate:
             raise TypeError('month must be an int')
 
         if isinstance(day, int):
-            if not (month in range(1, 31)):
+            if not (day in range(1, 31)):
                 raise ValueError('day should be bitween 1 and 30')
             else:
                 self.day = day
