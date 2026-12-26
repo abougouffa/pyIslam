@@ -93,7 +93,7 @@ def julian_to_hijri(julian_day, correction_val=0):
 
 
 def julian_to_gregorian(jd):
-    jd = jd + 5
+    jd = jd + 0.5  # The civil day begins at midnight, half a day before the JD [3]
     z = floor(jd)
     f = jd - z
 

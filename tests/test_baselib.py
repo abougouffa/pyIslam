@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pyIslam.baselib import (
     gregorian_to_julian,
     dcos,
@@ -57,5 +57,16 @@ def test_julian_to_hijri():
 
 
 def test_julian_to_gregorian():
-    assert julian_to_gregorian(2459313) == (2021, 4, 13)
-    assert julian_to_gregorian(2415020.5) == (1900, 1, 5.5)
+    assert julian_to_gregorian(2459313) == (2021, 4, 8.5)
+    assert julian_to_gregorian(2415020.5) == (1900, 1, 1)
+    assert julian_to_gregorian(2451545) == (2000, 1, 1.5)
+    # Dates of test_gregorian_to_julian, the other way round
+    year, month, day = julian_to_gregorian(2436116.31)
+    assert (year, month, round(day, 2)) == (1957, 10, 4.81)
+    assert julian_to_gregorian(1842713.0) == (333, 1, 27.5)
+
+
+def test_gregorian_round_trip():
+    for i in range(0, 60000, 11):
+        day = date(1900, 1, 1) + timedelta(i)
+        assert julian_to_gregorian(gregorian_to_julian(day)) == (day.year, day.month, day.day)
