@@ -40,8 +40,9 @@ class HijriDate:
                             % (str(type(self)), str(type(value))))
 
     def to_gregorian(self):
-        gd = julian_to_gregorian(self._julian)
-        return date(gd[0], gd[1], gd[2])
+        # self._julian is the JD at 0h of the day, rounded down (see julian_to_hijri)
+        gd = julian_to_gregorian(self._julian + 0.5)
+        return date(gd[0], gd[1], int(gd[2]))
 
     def next_date(self):
         return HijriDate.from_julian(self._julian + 1)
