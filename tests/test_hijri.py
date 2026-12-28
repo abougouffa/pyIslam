@@ -30,3 +30,18 @@ def test_hijri_invalid_day_raises():
     for bad_day in (0, -1, 31, 99):
         with pytest.raises(ValueError):
             HijriDate(1445, 1, bad_day)
+
+
+def test_hijri_short_month_rejects_day_30():
+    import pytest
+
+    for year, month in ((1445, 2), (1446, 12)):
+        assert HijriDate(year, month, 29).is_last()
+        with pytest.raises(ValueError):
+            HijriDate(year, month, 30)
+
+
+def test_hijri_long_month_accepts_day_30():
+    for year, month in ((1445, 1), (1445, 12)):
+        assert HijriDate(year, month, 29).next_date().day == 30
+        assert HijriDate(year, month, 30).is_last()
