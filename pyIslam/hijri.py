@@ -31,6 +31,8 @@ class HijriDate:
             raise TypeError('day must be an int')
 
         self._julian = hijri_to_julian(self)
+        if day == 30 and julian_to_hijri(self._julian)[1] != month:
+            raise ValueError('day should be between 1 and 29 for this month')
 
     def __sub__(self, value):  # Return date dalta, self - value
         if isinstance(value, HijriDate):
